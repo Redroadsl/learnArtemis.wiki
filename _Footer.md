@@ -1,3 +1,0 @@
-
-***
-End of a file.
