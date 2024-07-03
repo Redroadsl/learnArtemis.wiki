@@ -1,0 +1,16 @@
+setonvideofinish
+
+ビデオレイヤーの再生完了イベントハンドラを設定します。
+
+
+id
+	STRING
+		対象のレイヤーID
+file
+	; lyeventタグ fileパラメータと同じです
+label
+	; lyeventタグ labelパラメータと同じです
+call
+	; lyeventタグ callパラメータと同じです
+handler
+	; lyeventタグ handlerパラメータと同じです

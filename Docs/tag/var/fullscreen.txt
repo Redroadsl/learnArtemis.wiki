@@ -1,0 +1,14 @@
+var system="fullscreen"
+
+現在フルスクリーン状態か否かを取得します。
+Windows専用です。
+
+
+name
+	STRING
+		値の格納先の変数の名前
+writelocal
+	; varタグ writelocalパラメータと同じです
+
+
+フルスクリーン状態なら 1、ウィンドウモードなら 0 が格納されます。

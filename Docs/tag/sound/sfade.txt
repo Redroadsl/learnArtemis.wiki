@@ -1,0 +1,12 @@
+sfade
+
+BGMのゲインを変更します。
+
+
+gain
+	; splayタグ gainパラメータと同じです
+time
+	NUMBER
+		フェードにかけるミリ秒
+	省略
+		フェードしません

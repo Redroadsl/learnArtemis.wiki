@@ -1,0 +1,19 @@
+tweenset
+
+複数の lytweenタグを tweensetタグと /tweensetタグで囲うと、
+それらのトゥイーンを順番に実行します。
+トゥイーンセットと呼びます。
+
+トゥイーンセット内のトゥイーンに紐付いたレイヤーを削除したり、
+トゥイーン自体を lytweendelタグで完了させたりすると、
+トゥイーンセット内の他の全てのトゥイーンも削除されます。
+
+下記のように使用します。
+
+// 時計回りでレイヤーを動かす…
+[tweenset]
+	[lytween id=1 param=left from=0 to=100 time=1000]
+	[lytween id=1 param=top  from=0 to=100 time=1000]
+	[lytween id=1 param=left from=100 to=0 time=1000]
+	[lytween id=1 param=top  from=100 to=0 time=1000]
+[/tweenset]

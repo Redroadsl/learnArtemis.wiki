@@ -1,0 +1,36 @@
+setonwindowbutton
+
+ウィンドウボタンの押下イベントハンドラを設定します。
+Windows専用です。
+
+
+button
+	0
+		閉じるボタン (×ボタン)
+	1
+		最大化ボタン
+	2
+		最小化ボタン
+	省略
+		レガシーのため非推奨
+file
+	; lyeventタグ fileパラメータと同じです
+label
+	; lyeventタグ labelパラメータと同じです
+call
+	; lyeventタグ callパラメータと同じです
+handler
+	; lyeventタグ handlerパラメータと同じです
+
+
+下記はレガシーです。
+
+イベントハンドラが呼び出されるとき、
+システム変数 s.status.windowbutton が次のように設定されます。
+
+0
+	閉じるボタン (×ボタン)
+1
+	最大化ボタン
+2
+	最小化ボタン

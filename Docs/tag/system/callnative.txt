@@ -1,0 +1,91 @@
+callnative
+
+ArtemisスクリプトやLuaスクリプトではないネイティブコードを実行します。
+
+WindowsではDLLで実装された任意の関数が、
+iOSではObjective-Cで実装された任意のクラスメソッドが、
+AndroidではJavaで実装された任意のスタティックメソッドが、
+WebAssemblyではJavaScriptそのものが、
+それぞれ呼び出せます。
+
+
+### Windows
+
+
+result
+	STRING
+		呼び出したネイティブコードが返した文字列を格納する変数の名前
+module
+	PATH
+		DLLファイルへのパス
+method
+	STRING
+		関数名
+param
+	STRING
+		関数へ渡す文字列
+
+
+DLLで実装する関数の定義は以下のとおりです。
+
+extern "C" __declspec(dllexport) char* 任意の関数名(const char*)
+extern "C" __declspec(dllexport) void Delete(const char*)
+
+Delete関数には、”任意の関数名" が返す文字列バッファの解放処理を実装してください。
+
+
+### iOS
+
+
+result
+	STRING
+		呼び出したネイティブコードが返した文字列を格納する変数の名前
+module
+	STRING
+		クラス名
+method
+	STRING
+		終端にコロンを含むセレクタ名
+param
+	STRING
+		関数へ渡す文字列
+
+
+実装するクラスメソッドの定義は以下のとおりです。
+
++(NSString)任意のセレクタ名:(NSString)
+
+
+### Android
+
+
+result
+	STRING
+		呼び出したネイティブコードが返した文字列を格納する変数の名前
+module
+	STRING
+		JNI表記の完全クラス名
+		パッケージ com.ies_net.artemis に含まれるクラス Test を指定するなら、com/ies_net/artemis/Test となります
+method
+	STRING
+		メソッド名
+param
+	STRING
+		関数へ渡す文字列
+
+
+実装するスタティックメソッドの定義は以下のとおりです。
+
+public static String 任意のメソッド名(NativeActivity, String)
+
+
+### WebAssembly
+
+
+result
+	STRING
+		evalの返り値
+method
+	STRING
+		JavaScriptコード
+		evalにそのまま渡されます

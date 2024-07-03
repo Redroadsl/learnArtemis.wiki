@@ -1,0 +1,13 @@
+setoncommandskipout
+
+スキップの終了イベントハンドラを設定します。
+
+
+file
+	; lyeventタグ fileパラメータと同じです
+label
+	; lyeventタグ labelパラメータと同じです
+call
+	; lyeventタグ callパラメータと同じです
+handler
+	; lyeventタグ handlerパラメータと同じです

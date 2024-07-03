@@ -1,0 +1,17 @@
+loop
+
+繰り返し処理を行います。
+
+
+estimate
+	0
+		/loopまでのスクリプトをスキップします
+	NUMBER
+		スクリプトをスキップしません
+
+
+[var name="i" data="0"]
+[loop estimate="$i < 100"]
+	このループは [print data="$i"] 回目です。@[rp]
+	[var name="i" data="$i + 1"]
+[/loop]

@@ -1,0 +1,3 @@
+delonbacklogin
+
+setonbackloginで設定したイベントハンドラを解除します。

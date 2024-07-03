@@ -1,0 +1,26 @@
+var system="get_exe_parameter"
+
+exeの起動引数を取得します。
+Windows専用です。
+
+
+name
+	STRING
+		値の格納先の変数の名前
+writelocal
+	; varタグ writelocalパラメータと同じです
+
+
+結果は下記のように取得されます。
+
+例えば、
+  Artemis.exe /a foo /b bar
+として起動した場合、
+  [var name="test" system="get_exe_parameter"]
+で、
+  test.a -> foo
+  test.b -> bar
+のように格納されます。
+
+なお、スラッシュの代わりにハイフンも使用できます。
+  Artemis.exe -a foo -b bar

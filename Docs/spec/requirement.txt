@@ -1,0 +1,120 @@
+動作環境、開発環境について
+
+
+### 動作環境
+
+Artemis Engineを利用して作成されたアプリの動作環境です。
+
+Windows DirectX 11 (Artemis.exe)
+	Vista, 7, 8, 8.1, 10 で動作します。
+	64bit版でも動作します。(64bitアプリとしての動作ではありません)
+
+	ただし、DirectX 11 が使用できない環境では動作しません。
+
+	また、同梱の d3dcompiler_47.dll がないと起動できない環境があります。
+	Microsoft製のDLLですが、再配布が許諾されているファイルなので、
+	これをexeと一緒に配置することをおすすめします。
+
+	CPUやメモリ等の要求スペックは解像度やスクリプトによる部分が大きいため、
+	実際に動作させてみて必要環境を決定してください。
+	なお、最低限、Windows自体の動作要件は満たす必要があります。
+
+	御影の手元では、ロースペック環境のチェックとして
+	・Dynabook SS RX1 (Core 2 Duo U7500 1.06Ghz, メモリ2GB, Vista)
+	等で動作を確認しています。
+
+Windows DirectX 9 (Artemis_dx9.exe)
+	XP, Vista, 7, 8, 8.1, 10 で動作します。
+	XP以外であれば、64bit版でも動作します。(64bitアプリとしての動作ではありません)
+
+	ただし、Pixel Shader 2.0 が使用できない環境では動作しません。
+
+	CPUやメモリ等の要求スペックは解像度やスクリプトによる部分が大きいため、
+	実際に動作させてみて必要環境を決定してください。
+	なお、最低限、Windows自体の動作要件は満たす必要があります。
+
+	御影の手元では、ロースペック環境のチェックとして
+	・VAIO Type P (Atom 1.33Ghz, メモリ2GB, XP)
+	等で動作を確認しています。
+
+	今のところ廃止の予定はありませんが、
+	将来的には廃止されます。
+
+iOS
+	iOS 4.3 以降を搭載したiOS機器で動作します。
+
+	ただし、
+	・iPod touch 2nd Generation Late 2009
+	・iPod touch 3rd Generation 8GB
+	は除きます。
+	(Artemisに限らず、これらで動作するアプリを配信することはできなくなりました)
+
+	また、iPhone 3GS や iPod touch 3rd Generation のような非Retinaモデルでの動作は、
+	低解像度に合わせて作られたアプリでなければパフォーマンスが非常に悪いです。
+	(これらをサポートするのは現実的ではないと思います)
+
+	御影の手元では、ロースペック環境のチェックとして
+	・iPhone 4
+	・iPad 1st Generation
+	等で動作を確認しています。
+
+Android
+	Android 4.1 以降を搭載したAndroid機器で動作します。
+
+	御影の手元では、ロースペック環境のチェックとして
+	・SO-04E
+	等で動作を確認しています。
+
+WebAssembly
+	WebAssemblyに対応したブラウザで動作します。
+
+	御影の手元では、
+	・Windows + Chrome / Firefox
+	・macOS + Safari
+	・Android + Chrome
+	・iOS + Safari
+	等の主に最新版で動作を確認しています。
+
+
+### 開発環境
+
+Artemis Engineを利用するアプリの開発に必要な環境です。
+
+Windows
+	動作環境に準じます。
+	Toolsフォルダ内の各種ツール群はWindows専用のため、
+	開発には原則としてWindowsが必要です。
+
+iOS
+	最新のXcodeと、それが動作するMac OS Xを搭載したMacが必要です。
+
+	最新でなくてもアプリの作成までは可能ですが、
+	XcodeやiOS SDKが古いとApp Storeにアプリをアップロードできないことがあります。
+
+	作成したアプリをiOS実機でテストしたり、
+	App Storeにアップしたりするためには、
+	Appleとの有償の契約 iOS Developer Program が必要です。
+	(毎年費用が必要です)
+
+Android
+	Windows,Mac,Linuxのいずれでも開発が可能ですが、
+	ドキュメントはWindowsを前提とした内容になっています。
+
+	Google Playにアップするためには、
+	Google Play デベロッパーアカウントが必要です。
+	(アカウント登録時に一度だけ登録料が必要です)
+
+WebAssembly
+	ドキュメントはWindowsを前提とした内容になっていますが、
+	ある程度仕組みを把握していればどのような環境でも開発が可能です。
+
+※Mac上での動作について
+	Artemis EngineにはMac版はありませんが、
+	WineというWindows互換レイヤーを使用して、
+	Windows版を動作させることができます。
+
+	Wineが必要なためエンドユーザー向けではありませんが、
+	どうしてもMacでスクリプト開発を完結させたい場合に
+	ひとつの選択肢となります。
+	(bootcampや仮想マシンの利用がおすすめですが)
+

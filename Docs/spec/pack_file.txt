@@ -1,0 +1,85 @@
+パックファイル
+
+ゲームデータの中身をひとつのファイルにまとめたものをパックファイルと呼びます。
+拡張子は .pfs です。
+
+Toolsフォルダ内 GeneratePackFile2.exe を使用して作成します。
+
+
+Artemis Engine は、パックファイルの中にまとめられたファイルを、
+通常のファイルと同じように扱います。
+
+ただし、下記のファイルは例外で、パックファイルに含めることはできません。
+
+・MJAを除くビデオファイル (Androidは除く)
+    -> 全画面再生用のビデオファイル (.mp4など)
+・パックファイル
+    -> 入れ子になったパックファイル (pfs内のpfs)
+
+また、一つのパックファイルの最大サイズは2GBです。
+
+
+Artemis Engine がファイルを探すとき、
+  ・通常のファイル
+  ・ルートパックファイル内のファイル
+  ・フォルダを含むパスの場合、ルートパックファイル以外のパックファイル内のファイル
+の順で探します。
+
+ルートパックファイルとは、特定の名前を持ったパックファイルで、
+プラットフォームによって名前が変わります。
+
+・Windows
+  exeと同じ名前のパックファイル (Artemis.exeならArtemis.pfs)
+  存在しない場合、root.pfs
+  それも存在しない場合、パックファイル結合済みexeとみなす (exeとpfsが結合された特殊な形式)
+
+・iOS
+  root.pfs
+
+・Android
+  APK Expansion Filesを使わない場合は、root.pfs
+  使う場合は、APK Expansion Filesの仕様に準じた名前 (Androidによって自動的に命名されます)
+
+・WebAssembly
+  artemis.data
+
+
+パックファイルにはフォルダを含めることもできます。
+また、パックファイルをフォルダのように透過的に扱うことができます。
+
+例えば、
+  Artemis.exe
+  Artemis.pfs
+  image.pfs
+  sound.pfs
+  chara/stand.pfs
+  chara/face.pfs
+のようになっている場合、
+  foo.iet -> Artemis.pfs 内の foo.iet
+  image/bar.png -> image.pfs 内の bar.png
+  sound/bgm/hoge.ogg -> sound.pfs 内の bgm フォルダ内の hoge.ogg
+  chara/stand/fuga.png -> chara フォルダ内の stand.pfs 内の fuga.png
+  chara/face/large/a.png -> chara フォルダ内の face.pfs 内の large フォルダ内の a.png
+のように読み込みます。
+(パックファイルにパックファイルを含めることはできません)
+
+ただし、ルートパックファイルを用い、それ以外のパックファイルを用いないのが
+パフォーマンス上は最も有利です。
+
+
+パックファイルには、パッチの仕組みがあります。
+
+例えば、
+  foo.iet
+  bar.png
+  hoge.ogg
+  fuga.png
+を含むパックファイル root.pfs があり、それがすでにリリース済みだとして、
+foo.iet に修正をしたくなったとします。
+
+その場合、修正済みの foo.iet だけを含むパックファイル root.pfs.000 を作成し、
+それを root.pfs と同じフォルダに保存すると、それが優先して使われます。
+
+この root.pfs.000 をパッチファイルと呼び、
+000 から 999 まで、計1000回のパッチをあてることができます。
+

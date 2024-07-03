@@ -1,0 +1,17 @@
+var system="hmac_sha1_base64"
+
+指定された鍵を使用して文字列のHMAC-SHA1を算出し、
+それをBASE64エンコードしたものを取得します。
+
+
+name
+	STRING
+		値の格納先の変数の名前
+writelocal
+	; varタグ writelocalパラメータと同じです
+message
+	STRING
+		対象の文字列
+key
+	STRING
+		鍵

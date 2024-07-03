@@ -1,0 +1,18 @@
+setonsoundfinish
+
+サウンドの再生完了イベントハンドラを設定します。
+
+
+id
+	STRING
+		対象のSEのID
+	省略
+		BGMの再生完了イベントハンドラを設定します
+file
+	; lyeventタグ fileパラメータと同じです
+label
+	; lyeventタグ labelパラメータと同じです
+call
+	; lyeventタグ callパラメータと同じです
+handler
+	; lyeventタグ handlerパラメータと同じです

@@ -1,0 +1,28 @@
+setondirchg
+
+スクリーンの向き変更イベントハンドラを設定します。
+iOS専用です。
+
+
+file
+	; lyeventタグ fileパラメータと同じです
+label
+	; lyeventタグ labelパラメータと同じです
+call
+	; lyeventタグ callパラメータと同じです
+handler
+	; lyeventタグ handlerパラメータと同じです
+
+
+イベントハンドラが呼び出されるとき、
+システム変数 s.status.screendirection に現在の向きが、
+s.status.screendirectionprevious に直前の向きが設定されます。
+
+0
+	ポートレート
+1
+	ランドスケープ ホームボタンは向かって右
+2
+	ポートレートの逆さま
+3
+	ランドスケープ ホームボタンは向かって左

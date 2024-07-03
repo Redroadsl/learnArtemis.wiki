@@ -1,0 +1,13 @@
+var system="url_decode"
+
+文字列をURLデコードします。
+
+
+name
+	STRING
+		値の格納先の変数の名前
+writelocal
+	; varタグ writelocalパラメータと同じです
+source
+	STRING
+		対象の文字列

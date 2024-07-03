@@ -1,0 +1,8 @@
+delonvideofinish
+
+setonvideofinishで設定したイベントハンドラを解除します。
+
+
+id
+	STRING
+		解除対象のレイヤーID

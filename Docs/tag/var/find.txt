@@ -1,0 +1,17 @@
+var system="find"
+
+文字列から文字列を検索して、文字列が現れる位置を返します。
+位置はバイト数です。
+
+
+name
+	STRING
+		値の格納先の変数の名前
+writelocal
+	; varタグ writelocalパラメータと同じです
+source
+	STRING
+		対象の文字列
+string
+	STRING
+		検索文字列

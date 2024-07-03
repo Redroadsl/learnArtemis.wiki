@@ -1,0 +1,88 @@
+&autoinsert
+
+スクリプト上の空行,行頭,行末にタグを割り当てます。
+
+
+target
+	blankline
+		空行
+	linehead
+		行頭
+	lineend
+		行末
+command
+	STRING
+		割り当てるタグ
+		カッコ [ や ] を含み、複数のタグが指定できます
+	省略
+		割り当てを解除します
+
+
+下記のようにスクリプトを単純な記述で実装できるようにする機能です。
+
+////////////////////////////////////////////////////////////////
+// 元のスクリプト
+
+[seplay id="100" file="voice_0"]
+【スライム】[rt]
+「ぷるぷる」@[rp]
+
+[rt]
+スライムはぷるぷるしているようだ。@[rp]
+
+[seplay id="100" file="voice_1"]
+【スライム】[rt]
+「ぷるぷるぷるぷる」@[rp]
+
+[rt]
+スライムは何かを準備している。@[rp]
+
+[seplay id="100" file="voice_2"]
+【スライム】[rt]
+「メラ！」@[rp]
+
+////////////////////////////////////////////////////////////////
+// macro.iet
+
+*onblankline
+[rp]
+[var name="scpstat" data="none"]
+[return]
+
+*onlinehead
+[if estimate="$scpstat == 'none'"]
+    // 直前が話者名表示でないので、一行空ける
+    [rt]
+[/if]
+[return]
+
+*onlineend
+@[rt]
+[return]
+
+*スライム
+[seplay id="100" file="$'voice_' + voice_num"]
+[var name="voice_num" data="$voice_num + 1"]
+[print data="【スライム】"][rt]
+[var name="scpstat" data="talker"]
+[return]
+
+////////////////////////////////////////////////////////////////
+// 簡易化されたスクリプト
+
+[&autoinsert target="blankline" command="[onblankline]"]
+[&autoinsert target="linehead"  command="[onlinehead]" ]
+[&autoinsert target="lineend"   command="[onlineend]"  ]
+
+[スライム]
+「ぷるぷる」
+
+スライムはぷるぷるしているようだ。
+
+[スライム]
+「ぷるぷるぷるぷる」
+
+スライムは何かを準備している。
+
+[スライム]
+「メラ！」

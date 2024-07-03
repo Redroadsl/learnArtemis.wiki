@@ -1,0 +1,121 @@
+lytween
+
+レイヤープロパティを連続的に変化させる「トゥイーン」を設定します。
+スライドやフェードといった、プロパティ値を変化させることで実現できる
+簡易的なアニメーションを行う際に使用します。
+
+
+id
+	; lypropタグ idパラメータと同じです
+param
+	left
+		左端位置をトゥイーンします
+	top
+		上端位置をトゥイーンします
+	alpha
+		不透明度をトゥイーンします
+	xscale
+		水平拡大率をトゥイーンします
+	yscale
+		垂直拡大率をトゥイーンします
+	rotate
+		回転角度をトゥイーンします
+from
+	NUMBER
+		開始値
+to
+	NUMBER
+		終了値
+ease
+	; 値の変化に緩急などを付ける「イージングメソッド」を設定します
+	; それぞれの効果は、実際に動かしてみるか、下記のサイト等を参考にしてください
+	; http://easings.net/ja
+	easein_quad
+	easeout_quad
+	easeinout_quad
+	easein_cubic
+	easeout_cubic
+	easeinout_cubic
+	easein_quart
+	easeout_quart
+	easeinout_quart
+	easein_quint
+	easeout_quint
+	easeinout_quint
+	easein_expo
+	easeout_expo
+	easeinout_expo
+	easein_circ
+	easeout_circ
+	easeinout_circ
+	easein_sine
+	easeout_sine
+	easeinout_sine
+	easein_back
+	easeout_back
+	easeinout_back
+	easein_elastic
+	easeout_elastic
+	easeinout_elastic
+	easein_bounce
+	easeout_bounce
+	easeinout_bounce
+	省略
+		イージングメソッドを使用しません
+		直線的に値が変化します
+time
+	NUMBER
+		トゥイーンにかける時間をミリ秒で指定します
+delay
+	NUMBER
+		トゥイーンを開始するまでの待機時間をミリ秒で指定します
+	省略
+		すぐにトゥイーンを開始します
+loop
+	-1
+		無限に繰り返します
+	省略, 0
+		一度だけ実行します
+	NUMBER
+		指定した回数だけ繰り返します
+yoyo
+	-1
+		無限に繰り返します
+		繰り返すとき、fromとtoを入れ替えます
+	省略, 0
+		一度だけ実行します
+	NUMBER
+		指定した回数だけ繰り返します
+		繰り返すとき、fromとtoを入れ替えます
+loopdelay
+	省略
+		loopパラメータまたはyoyoパラメータの指定による
+		トゥイーンの繰り返し時に待機しません
+	NUMBER
+		loopパラメータまたはyoyoパラメータの指定による
+		トゥイーンの繰り返し時の待機時間をミリ秒で指定します
+sync
+	; delete, file, label, handler の各パラメータとは同時に指定できません
+	省略, 0
+		トゥイーンの完了を待機しません
+	1
+		トゥイーンの完了を待機します
+delete
+	; sync, file, label, handler の各パラメータとは同時に使用できません
+	省略, 0
+		トゥイーンが完了してもレイヤーを削除しません
+	1
+		トゥイーンが完了したあとレイヤーを削除します
+		画面外にスライドアウトしてレイヤーを消したいときなどに使用します
+file
+	; トゥイーンが完了したあとイベントハンドラを実行します
+	; sync, file, label, handler の各パラメータとは同時に使用できません
+	; lyeventタグ fileパラメータと同じです
+label
+	; トゥイーンが完了したあとイベントハンドラを実行します
+	; sync, file, label, handler の各パラメータとは同時に使用できません
+	; lyeventタグ labelパラメータと同じです
+handler
+	; トゥイーンが完了したあとイベントハンドラを実行します
+	; sync, file, label, handler の各パラメータとは同時に使用できません
+	; lyeventタグ handlerパラメータと同じです

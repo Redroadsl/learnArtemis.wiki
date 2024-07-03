@@ -1,0 +1,48 @@
+httppost
+
+URLを指定して HTTP POST によるネットワークアクセスを行います。
+
+
+url
+	; httpgetタグ urlパラメータと同じです
+header_key0
+	; httpgetタグ header_key0パラメータと同じです
+header_value0
+	; httpgetタグ header_value0パラメータと同じです
+key0
+	STRING
+		追加で付与するPOSTデータのキー
+	省略
+		追加のPOSTデータを付与しない
+value0
+	STRING
+		追加で付与するPOSTデータの値
+	省略
+		追加のPOSTデータを付与しない
+file0
+	PATH
+		追加で付与するPOSTデータの値として用いるファイルのパス
+	省略
+		追加のPOSTデータを付与しない
+varname_code
+	; httpgetタグ varname_codeパラメータと同じです
+varname_data
+	; httpgetタグ varname_dataパラメータと同じです
+filename
+	; httpgetタグ filenameパラメータと同じです
+
+
+httpgetタグの解説も参照してください。
+
+key0 value0 file0 は、下記のように複数個指定できます。
+
+[httppost
+	url="http://www.ies-net.com/"
+	key0="foo"
+	value0="bar"
+	key1="hoge"
+	file1="fuga"
+]
+
+WebAssemblyでは、CORSを考慮する必要があります。
+また、file0パラメータは使用できません。

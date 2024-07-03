@@ -1,0 +1,27 @@
+calllua
+
+Lua関数を実行します。
+luaタグも参照してください。
+
+
+function
+	STRING
+		実行する関数名を指定します。
+
+
+全てのパラメータがLuaのテーブルとして関数に渡されるため、
+Luaの関数に対して引数のように情報を伝達できます。
+
+また、エンジンから呼び出される全てのLua関数は、
+第一引数に engine オブジェクトをとります。
+慣例的に、名前は e とします。
+
+engine オブジェクトに実装された関数については、
+Lua関数リファレンスを参照してください。
+
+[lua]
+function myFunction(e)
+	e:debug("Hello, Artemis Lua World!")
+end
+[/lua]
+[calllua function="myFunction"]

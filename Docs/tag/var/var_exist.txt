@@ -1,0 +1,18 @@
+var system="var_exist"
+
+変数が存在するか確認します。
+
+
+name
+	STRING
+		値の格納先の変数の名前
+writelocal
+	; varタグ writelocalパラメータと同じです
+target
+	STRING
+		確認する変数の名前
+local
+	省略, 0
+		確認対象は全ての変数
+	1
+		確認対象はマクロパラメータとして渡された変数

@@ -1,0 +1,20 @@
+sxfade
+
+BGMをクロスフェード再生します。
+
+
+file
+	; splayタグ fileパラメータと同じです
+loop
+	; splayタグ loopパラメータと同じです
+gain
+	; splayタグ gainパラメータと同じです
+pan
+	; splayタグ panパラメータと同じです
+time
+	NUMBER
+		クロスフェードにかけるミリ秒
+	省略
+		クロスフェードしません
+buffer
+	; splayタグ bufferパラメータと同じです

@@ -1,0 +1,13 @@
+openbrowser
+
+端末にインストールされデフォルトに設定されているブラウザで
+URLを開きます。
+
+
+url
+	STRING
+		開くURL
+
+
+WebAssemblyでは、多くのブラウザでポップアップブロッカーの対象になります。
+回避するには、Lua e:setEventHandler{ onInputEvent = "" } を使用します。

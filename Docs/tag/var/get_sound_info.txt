@@ -1,0 +1,50 @@
+var system="get_sound_info"
+
+サウンドの再生状況を取得します。
+
+
+name
+	STRING
+		値の格納先の変数の名前
+writelocal
+	; varタグ writelocalパラメータと同じです
+id
+	STRING
+		対象のSEのID
+	省略
+		BGMと全てのSEの情報を取得します
+
+
+[splay file="foo" gain="500"]
+[seplay id="bar" file="bar" pan="-500"]
+[seplay id="hoge" file="hoge" pan="500"]
+
+のようにサウンドが存在するとき、
+
+[var name="result" system="get_sound_info"]
+とすると
+  result.playing -> 1
+  result.gain -> 500
+  result.pan -> 0
+  result.0.id -> bar
+  result.0.playing -> 1
+  result.0.gain -> 1000
+  result.0.pan -> -500
+  result.1.id -> hoge
+  result.1.playing -> 1
+  result.1.gain -> 1000
+  result.1.pan -> 500
+  result.size -> 2
+となります。
+
+[var name="result" system="get_sound_info" id="bar"]
+とすると
+  result.playing -> 1
+  result.gain -> 1000
+  result.pan -> -500
+となります。
+
+[var name="result" system="get_sound_info" id="nothing"]
+とすると
+  result.playing -> 0
+となります。

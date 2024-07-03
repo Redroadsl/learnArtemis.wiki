@@ -1,0 +1,10 @@
+var system="screen_height"
+
+system.iniで指定したステージサイズの高さを取得します。
+
+
+name
+	STRING
+		値の格納先の変数の名前
+writelocal
+	; varタグ writelocalパラメータと同じです

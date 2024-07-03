@@ -1,0 +1,33 @@
+var system="explode"
+
+文字列を区切り文字で分割して、擬似配列形式の変数に格納します。
+
+
+name
+	STRING
+		値の格納先の変数の名前
+writelocal
+	; varタグ writelocalパラメータと同じです
+source
+	STRING
+		対象の文字列
+delimiter
+	STRING
+		区切り文字
+	省略
+		区切り文字としてカンマが使用されます
+escape
+	STRING
+		エスケープシーケンス
+	省略
+		エスケープシーケンスとしてバックスラッシュが使用されます
+
+
+[var name="foo" data="bar,hoge,fuga"]
+[var name="result" system="explode"]
+とすると、
+  foo.0 -> bar
+  foo.1 -> hoge
+  foo.2 -> fuga
+  foo.size -> 3
+となります。

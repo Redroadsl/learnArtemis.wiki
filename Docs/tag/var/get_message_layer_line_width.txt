@@ -1,0 +1,11 @@
+var system="get_message_layer_line_width"
+
+現在のメッセージレイヤーに格納されている文字群を描画したときの
+最後の行の幅を取得します。
+
+
+name
+	STRING
+		値の格納先の変数の名前
+writelocal
+	; varタグ writelocalパラメータと同じです

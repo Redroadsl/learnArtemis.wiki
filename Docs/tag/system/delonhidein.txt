@@ -1,0 +1,3 @@
+delonhidein
+
+setonhideinで設定したイベントハンドラを解除します。

@@ -1,0 +1,28 @@
+seplay
+
+SEを再生します。
+
+
+id
+	STRING
+		対象のSEのID
+file
+	; splayタグ fileパラメータと同じです
+loop
+	1
+		ループ再生します
+	省略, 0
+		ループ再生しません
+gain
+	; splayタグ gainパラメータと同じです
+pan
+	; splayタグ panパラメータと同じです
+time
+	; splayタグ timeパラメータと同じです
+buffer
+	; splayタグ bufferパラメータと同じです
+skippable
+	省略, 0
+		スキップ中もSEを再生します
+	1
+		スキップ中はSEを再生しません

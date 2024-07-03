@@ -1,0 +1,7 @@
+elseif
+
+ifタグを参照してください。
+
+
+estimate
+	; ifタグ estimateパラメータと同じです。

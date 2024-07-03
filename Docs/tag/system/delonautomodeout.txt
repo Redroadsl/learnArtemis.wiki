@@ -1,0 +1,3 @@
+delonautomodeout
+
+setonautomodeoutで設定したイベントハンドラを解除します。

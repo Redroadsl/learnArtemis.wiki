@@ -1,0 +1,206 @@
+システム変数
+
+システム変数とは、エンジンによって自動的に作られる変数です。
+
+システム変数は大きく分けて
+  ・スクリプトから書き込むことに意味があるもの
+  ・スクリプトから読み込むことに意味があるもの
+の２つに分かれます。
+
+読み込み専用のシステム変数も書き込めますが、
+一度書き込むとそれ以降期待した値は取得できなくなります。
+
+
+### 書き込み可能
+
+s.bgmvol
+	BGMの音量を 0 (最小) から 1000 (最大) で設定します
+	この変数を変更することで、BGMの音量を変更できます
+
+s.sevol
+	SEのマスター音量を 0 (最小) から 1000 (最大) で設定します
+	この変数を変更することで、全てのSEの音量を変更できます
+
+s.segain.*
+	SEのID別の音量を 0 (最小) から 1000 (最大) で設定します
+	* の部分にIDを記載します
+	この変数を変更することで、SEの音量をID別に変更できます
+
+s.videovol
+	フルスクリーンビデオの音量を 0 (最小) から 1000 (最大) で設定します
+	この変数を変更することで、フルスクリーンビデオの音量を変更できます
+	Windows,Android専用です
+
+s.automodewait
+	オートモード時の待ち時間をミリ秒で設定します
+	この変数を変更することで、オートモード時の待ち時間を変更できます
+
+s.backlog.annotation
+	varタグ system="get_backlog_tags" で取得するための情報を保存するとき、
+	この変数の値がannotationパラメータとして追加されます
+	varタグ system="get_backlog_tags" も参照してください
+
+s.http.cancel
+	httpgetタグを参照してください
+
+s.enablemaximizedwindow
+	0 を設定すると、ウィンドウが最大化されようとしているとき、
+	自動的にフルスクリーン化します
+	1 を設定すると、フルスクリーン化されず最大化ウィンドウのままになります
+	Windows専用です
+
+
+### 読み込み専用
+
+s.engineversion
+	実行中の Artemis Engine のリビジョン
+
+s.minimumsupportversion
+	後方互換性のために残されていますが、今後は使用しないでください
+
+s.savedataversion
+	セーブデータフォーマットのバージョン
+	100単位で異なっていると、全く読み込めません
+
+s.builddate
+	実行中の Artemis Engine が作成された日時
+
+s.copyright
+	dialogタグなどに渡すことを想定した著作権表記文字列
+
+s.datapath
+	ゲームデータフォルダの絶対パス
+
+s.savepath
+	セーブデータフォルダの絶対パス
+
+s.lp64
+	LP64データモデルのアーキテクチャでビルドされているバイナリを実行中なら 1 が、そうでなければ 0 が格納されます
+	Windows以外の64bit環境はLP64データモデルです
+
+s.llp64
+	LLP64データモデルのアーキテクチャでビルドされているバイナリを実行中なら 1 が、そうでなければ 0 が格納されます
+	Windowsの64bit環境はLLP64データモデルです
+
+s.windowsversion
+	実行中のWindowsの内部バージョン
+	5=2000, 5.1=XP, 6=Vista, 6.1=7, 6.2=8, 6.3=8.1
+	Windows 10 で互換モードで実行されている場合、6.2 を返します
+	Windows専用です
+
+s.windowstouch
+	実行中のPCがWindowsタッチに対応していれば 1 が、
+	そうでなければ 0 が格納されます
+	Windows専用です
+
+s.windowsfeaturelevel
+	実行中のDirectX機能レベル
+	16進数で格納されているため、下記のMicrosoftのドキュメントを参照してください
+	https://docs.microsoft.com/ja-jp/windows/win32/api/d3dcommon/ne-d3dcommon-d3d_feature_level
+	Windows専用です。DirectX 9 版にはありません
+
+s.iphonemodel
+	実行中のiOS端末のモデル識別子 (iPhone7,2 といったもの)
+	下記サイトに一覧があるようです
+	http://ios.e-lite.org/
+	iOS専用です
+
+s.iphoneversion
+	実行中のiOSのバージョン
+	iOS専用です
+
+s.iphonelanguage
+	実行中のiOSの言語設定 (ja といったもの)
+	iOS専用です
+
+s.androidmodel
+	実行中のAndroidの機種名
+	Android専用です
+
+s.androidversion
+	実行中のAndroidのバージョン
+	Android専用です
+
+s.versioncode
+	実行中のAPKに設定されたversionCode
+	Android専用です
+
+s.versionname
+	実行中のAPKに設定されたversionName
+	Android専用です
+
+s.current_message_layer
+	現在選択されているメッセージレイヤーの名前
+
+s.status.automode
+	オートモード中なら 1 が、そうでなければ 0 が格納されます
+
+s.status.commandskip
+	既読スキップ中なら 1 が、そうでなければ 0 が格納されます
+
+s.status.controlskip
+	強制スキップ中なら 1 が、そうでなければ 0 が格納されます
+
+s.status.alreadyread
+	現在実行中のスクリプトが既読なら 1 が、未読なら 0 が格納されます
+
+s.status.avoid
+	緊急回避中なら 1 が、そうでなければ 0 が格納されます
+
+s.status.windowbutton
+	setonwindowbuttonタグを参照してください
+
+s.status.screendirection
+	現在のスクリーンの向き
+		0 ポートレート   (ホームボタンは下)
+		1 ランドスケープ (ホームボタンは右)
+		2 ポートレート   (ホームボタンは上)
+		3 ランドスケープ (ホームボタンは左)
+	iOS専用です
+
+s.status.screendirectionprevious
+	直前のスクリーンの向き
+	値の意味はs.status.screendirectionと同じです
+	iOS専用です
+
+s.status.statusbar
+	ステータスバーが表示されていれば 1 が、そうでなければ 0 が格納されます
+	iOS,Android専用です
+
+s.wasm_sync_status
+	fileタグ command="wasm_sync" の実行状況です
+		0 実行完了
+		1 内部で使用
+		2 内部で使用
+		3 リストのダウンロード中
+		4 リストのダウンロードに失敗
+		5 ファイル群のダウンロード中
+		6 ファイル群のダウンロードに失敗
+	WASM SYNC の実行中に、Lua onEnterFrame 内で参照することを想定しています
+	WebAssembly専用です
+
+s.wasm_sync_total
+	fileタグ command="wasm_sync" によるダウンロードが必要なファイルの数です
+	WASM SYNC の実行中に、Lua onEnterFrame 内で参照することを想定しています
+	WebAssembly専用です
+
+s.wasm_sync_current
+	fileタグ command="wasm_sync" によるダウンロードが完了したファイルの数です
+	WASM SYNC の実行中に、Lua onEnterFrame 内で参照することを想定しています
+	WebAssembly専用です
+
+
+### 読み込み専用だがスクリプトで初期化が必要なもの
+
+s.clickskip
+	クリックによりスキップ可能なウェイト、トランジション、
+	フルスクリーンビデオ (Windowsのみ) がクリックによりスキップされると、
+	1 が格納されます
+	0 には自動的に戻りませんので、
+	このシステム変数を使用する場合はスクリプトで都度初期化する必要があります
+
+s.overflowed
+	シナリオテキストがメッセージレイヤーからあふれると 1 が格納されます
+	0 には自動的に戻りませんので、
+	このシステム変数を使用する場合は
+	スクリプトで都度初期化する必要があります

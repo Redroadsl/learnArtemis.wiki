@@ -1,0 +1,7 @@
+lytweendel
+
+lytweenタグで設定したトゥイーンを強制的に完了します。
+
+
+id
+	; lypropタグ idパラメータと同じです
