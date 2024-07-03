@@ -1,7 +1,0 @@
-luasocket
-
-Socket通信を可能にする luasocket ライブラリをエンジンに内蔵しています。
-Windows専用です。
-
-主に、Luaデバッガを接続するためのデバッギーヘルパを実装するために使用します。
-visual_studio_code_debugger_extension.txt を参照してください。

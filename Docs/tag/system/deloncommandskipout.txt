@@ -1,3 +1,0 @@
-deloncommandskipout
-
-setoncommandskipoutで設定したイベントハンドラを解除します。

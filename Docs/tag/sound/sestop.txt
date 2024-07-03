@@ -1,9 +1,0 @@
-sestop
-
-SEを停止します。
-
-
-id
-	; seplayタグ idパラメータと同じです
-time
-	; sstopタグ timeパラメータと同じです

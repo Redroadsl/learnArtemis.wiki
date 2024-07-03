@@ -1,3 +1,0 @@
-deloncommandskipin
-
-setoncommandskipinで設定したイベントハンドラを解除します。

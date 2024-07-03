@@ -1,3 +1,0 @@
-delondirchg
-
-setondirchgで設定したイベントハンドラを解除します。

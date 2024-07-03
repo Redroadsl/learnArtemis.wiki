@@ -1,4 +1,0 @@
-linkenable
-
-linkタグで設定し、linkdisableタグで一時的に無効にしたリンクを
-再度有効にします。

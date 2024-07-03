@@ -1,3 +1,0 @@
-delonhideout
-
-setonhideoutで設定したイベントハンドラを解除します。

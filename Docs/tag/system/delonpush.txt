@@ -1,9 +1,0 @@
-delonpush
-
-setonpushで設定したイベントハンドラを解除します。
-
-
-key
-	NUMBER
-		割り当てを解除するキーのキーID
-		キーIDは、spec/key_id.xls を参照してください

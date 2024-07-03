@@ -1,3 +1,0 @@
-deloncontrolskipin
-
-setoncontrolskipinで設定したイベントハンドラを解除します。
